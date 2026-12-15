@@ -1,0 +1,202 @@
+@import url(sanitize.css);
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background: linear-gradient(
+        135deg,
+        #000000,
+        #eff0f6
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 16px;
+    padding-top: 60px;
+}
+
+.content {
+    width: 90%;
+    max-width: 1000px;
+    padding: 30px;
+    margin: 20px auto;
+
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 5px rgba(255,255,255,0.8),
+        0 0 15px rgba(255,255,255,0.7),
+        0 0 30px rgba(255,255,255,0.6),
+        0 0 50px rgba(255,255,255,0.4);
+
+    color: #222;
+    font-size: 16px;
+    text-align: center;
+
+    transition: transform 0.2s;
+
+    text-shadow:
+        0 0 5px rgba(255,255,255,0.8),
+        0 0 10px rgba(255,255,255,0.6),
+        0 0 20px rgba(255,255,255,0.4);
+}
+.content:hover {
+    transform: rotateY(5deg) rotateX(5deg);
+}
+
+.gon-img {
+    position: fixed;
+    top:  430px;
+    right: 700px;
+    max-width: 20%;
+    height: auto;
+
+    border: 3px solid white;
+
+    animation: rainbowGlow 3s linear infinite;
+}
+@keyframes rainbowGlow {
+    0% {
+        box-shadow:
+            0 0 20px red,
+            0 0 40px red,
+            0 0 80px red,
+            0 0 120px red;
+    }
+
+    17% {
+        box-shadow:
+            0 0 20px orange,
+            0 0 40px orange,
+            0 0 80px orange,
+            0 0 120px orange;
+    }
+
+    34% {
+        box-shadow:
+            0 0 20px yellow,
+            0 0 40px yellow,
+            0 0 80px yellow,
+            0 0 120px yellow;
+    }
+
+    50% {
+        box-shadow:
+            0 0 20px lime,
+            0 0 40px lime,
+            0 0 80px lime,
+            0 0 120px lime;
+    }
+
+    67% {
+        box-shadow:
+            0 0 20px cyan,
+            0 0 40px cyan,
+            0 0 80px cyan,
+            0 0 120px cyan;
+    }
+
+    84% {
+        box-shadow:
+            0 0 20px blue,
+            0 0 40px blue,
+            0 0 80px blue,
+            0 0 120px blue;
+    }
+
+    100% {
+        box-shadow:
+            0 0 20px magenta,
+            0 0 40px magenta,
+            0 0 80px magenta,
+            0 0 120px magenta;
+    }
+}
+
+
+row {
+    display: flex;
+    flex-wrap: wrap;
+}
+.col-sm-6 {
+    border: 2px solid red;
+}
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 15px 0;
+}
+
+.nav-menu {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover {
+    color: #00ffff;
+    transform: translateY(-3px);
+}
+/* 星全体 */
+#stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* 星1つ1つ */
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 6px white;
+    animation: twinkle 2s infinite alternate;
+}
+
+/* 星の点滅 */
+@keyframes twinkle {
+    0% {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* コンテンツを星より前に */
+.content {
+    position: relative;
+    z-index: 1;
+}
+
+/* ナビゲーション */
+.navbar {
+    z-index: 1000;
+}

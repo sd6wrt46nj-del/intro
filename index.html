@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>おっっれのホームページ</title>
+	<!-- Latest compiled and minified CSS -->
+        <link rel="stylesheet"
+href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+
+    <body>
+        <nav class="navbar">
+    <div class="nav-menu">
+        <a href="#home">ホーム</a>
+        <a href="#profile">プロフィール</a>
+        <a href="#hobby">趣味</a>
+        <a href="contact.html">お問い合わせ</a>
+    </div>
+</nav>
+        <div id="stars"></div>
+
+        <div class="content">
+
+    <h1>おっれのホームページ</h1>
+    <hr>
+
+    <p>
+        何のおかまいもできませんが、<br>
+        どうぞごゆっくりお過ごしください。
+    </p>
+    <div id="showClock"></div>
+    <div class="row">
+
+        <!-- 左側 -->
+        <div class="col-sm-6">
+
+            <h4>【私の自己紹介】</h4>
+
+            <p>
+                好きなこと：ちるをすること<br>
+                行きたいところ：海
+            </p>
+
+            <h3>《お気に入りリンク》</h3>
+
+            <ul>
+                <li><a href="https://www.youtube.com/">YouTube</a></li>
+                <li><a href="https://www.google.com/">Google</a></li>
+            </ul>
+        </div>
+
+        <!-- 右側 -->
+        <div class="col-sm-6">
+
+            <h3>《趣味》</h3>
+
+            <ul>
+                <li>大学に頑張って行くこと</li>
+                <li>ちるをすること</li>
+                <li>海に行くこと</li>
+            </ul>
+
+            <!-- Googleマップ -->
+             
+    <h3>《お気に入りの動画》</h3>
+
+<iframe
+    width="100%"
+    height="315"
+    src="https://www.youtube.com/embed/yLJHxfJpoIM"
+    title="YouTube video player"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+</iframe>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h2>こんな私ですが、どうぞよろしく！</h2>
+
+    <img src="img/GON.jpg" class="gon-img" alt="GON">
+
+</div>
+
+        <script>
+            const stars = document.getElementById("stars");
+
+            for(let i = 0; i < 200; i++) {
+
+                const star = document.createElement("div");
+
+                star.classList.add("star");
+
+                const size = Math.random() * 3 + 1;
+
+                star.style.width = size + "px";
+                star.style.height = size + "px";
+
+                star.style.left =
+                    Math.random() * window.innerWidth + "px";
+
+                star.style.top =
+                    Math.random() * window.innerHeight + "px";
+
+                star.style.animationDelay =
+                    Math.random() * 3 + "s";
+
+                stars.appendChild(star);
+            }
+            // 現在の日時を表示する
+            function getNow() {
+                const now = new Date();
+
+                const year = now.getFullYear();
+                const month = now.getMonth() + 1;
+                const day = now.getDate();
+                const hour = now.getHours();
+                const min = now.getMinutes();
+                const sec = now.getSeconds();
+
+                    const s = year + "/" + month + "/" + day
+                     + " " + hour + ":" + min + ":" + sec;
+
+                    return s;
+                }
+
+            function clock() {
+                document.getElementById("showClock").innerHTML = getNow();
+            }
+
+            setInterval(clock, 1000);
+            clock();
+        </script>
+
+    </body>
+</html>
