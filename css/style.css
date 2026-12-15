@@ -53,9 +53,9 @@ body {
 
 .gon-img {
     position: fixed;
-    top:  430px;
+    top:  450px;
     right: 700px;
-    max-width: 20%;
+    max-width: 30%;
     height: auto;
 
     border: 3px solid white;
